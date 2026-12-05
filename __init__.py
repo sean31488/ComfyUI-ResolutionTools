@@ -231,7 +231,21 @@ def build_presets() -> dict[str, tuple[int, int]]:
     return presets
 
 
-PRESETS = build_presets()
+# Hand-picked MiniMax H3 sizes (grid 32), listed first. S2 is S1 upscaled 2x.
+CUSTOM_PRESETS = {
+    "H3 S1 · ≈16:9 · 960 × 544 · 0.52 MP": (960, 544),
+    "H3 S1 · ≈9:16 · 544 × 960 · 0.52 MP": (544, 960),
+    "H3 S1 · ≈4:3 · 832 × 608 · 0.51 MP": (832, 608),
+    "H3 S1 · ≈3:4 · 608 × 832 · 0.51 MP": (608, 832),
+    "H3 S1 · 1:1 · 736 × 736 · 0.54 MP": (736, 736),
+    "H3 S2 · ≈16:9 · 1920 × 1088 · 2.09 MP": (1920, 1088),
+    "H3 S2 · ≈9:16 · 1088 × 1920 · 2.09 MP": (1088, 1920),
+    "H3 S2 · ≈4:3 · 1664 × 1216 · 2.02 MP": (1664, 1216),
+    "H3 S2 · ≈3:4 · 1216 × 1664 · 2.02 MP": (1216, 1664),
+    "H3 S2 · 1:1 · 1472 × 1472 · 2.17 MP": (1472, 1472),
+}
+
+PRESETS = {**CUSTOM_PRESETS, **build_presets()}
 PRESET_LABELS = list(PRESETS)
 DEFAULT_PRESET = next(k for k, v in PRESETS.items() if v == (2048, 1152))
 
